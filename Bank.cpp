@@ -151,14 +151,31 @@ int main(){
                      cin >> amount;
                      accounts[i]->deposit(amount);
                      cout << "Your new Balance after deposit is : " << accounts[i]->getbalance();
+                     break;
                    }
                }
                if(i == accounts.size()) cout << "Enter the correct number . The number provided is not exist !!";
                break;
             }
-            case 3:
-               cout << "Amount debited successfully" << endl;
+            case 3:{
+               int num;
+               double amount;
+               cout << "Kindly enter your Account number : ";
+               cin >> num;
+               
+               int i = 0;
+               for(i = 0 ; i < accounts.size() ; i++){
+                   if(accounts[i]->getAccountNumber() == num){
+                     cout << "Currently enter the amount to withdraw : ";
+                     cin >> amount;
+                     accounts[i]->withdrawal(amount);
+                     cout << "Your new Balance after withdrawal is : " << accounts[i]->getbalance();
+                     break;
+                   }
+               }
+               if(i == accounts.size()) cout << "Enter the correct number . The number provided is not exist !!";
                break;
+            }
             case 4:{
                int num;
                cout << "Kindly enter your Account number : ";

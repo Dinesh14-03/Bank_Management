@@ -90,12 +90,95 @@ public:
 };
 
 int main(){
-   
-    BankAccount* bob = new CurrentAccount("Bob" , 28 , 500.00 , 1000);
-    BankAccount* alice = new CurrentAccount("Alice" , 29 , 5000.00 , 1000);
-    BankAccount* dinesh = new CurrentAccount("Dinesh" , 28 , 1000.00 , 100);
 
-    cout << bob->getAccountNumber() << endl;
-    cout << alice->getAccountNumber() << endl;
-    cout << dinesh->getAccountNumber() << endl;
+    vector<BankAccount*> accounts;
+    int choices;
+    int flag = 1;
+
+    while(flag){
+        cout << "|| Creating Bank Account ||" << endl;
+        cout << "1. Create Account" << endl;
+        cout << "2. Deposit" << endl;
+        cout << "3. WithDraw" << endl;
+        cout << "4. Check Balance" << endl;
+        cout << "5. Exit" << endl;
+        cout << "Please enter service you need !!" <<endl;
+        cin >> choices;
+
+        switch(choices){
+            case 1:{
+               string name;
+               int age , type;
+               double balance;
+               
+               cout << "Enter the name : "<<endl;
+               cin >> name;
+               cout << "Enter the age : " << endl;
+               cin >> age;
+               cout << "Enter the initial balance : " << endl;
+               cin >> balance;
+               cout << "Enter the type of the account" << endl << "1. Savings Account (or) 2. Current Account" << endl;
+               cin >> type;
+
+               if(type == 1){
+                     double rate;
+                     cout << "Enter the interese rate : " << endl;
+                     cin >> rate;
+
+                     accounts.push_back(new SavingsAccount(name , age , balance , rate));
+               }
+               else{
+                     int overdraft;
+                     cout << "Enter the overdraft amount : " << endl;
+                     cin >> overdraft;
+
+                     accounts.push_back(new CurrentAccount(name , age , balance , overdraft));
+               }
+               cout << "Account created successfully" <<endl;
+               cout << "Your account number : " << accounts.back()->getAccountNumber() << endl;
+               break;
+            }
+            case 2:{
+               int num;
+               double amount;
+               cout << "Kindly enter your Account number : ";
+               cin >> num;
+               
+               int i = 0;
+               for(i = 0 ; i < accounts.size() ; i++){
+                   if(accounts[i]->getAccountNumber() == num){
+                     cout << "Currently enter the amount to debit : ";
+                     cin >> amount;
+                     accounts[i]->deposit(amount);
+                     cout << "Your new Balance after deposit is : " << accounts[i]->getbalance();
+                   }
+               }
+               if(i == accounts.size()) cout << "Enter the correct number . The number provided is not exist !!";
+               break;
+            }
+            case 3:
+               cout << "Amount debited successfully" << endl;
+               break;
+            case 4:{
+               int num;
+               cout << "Kindly enter your Account number : ";
+               cin >> num;
+               
+               int i = 0;
+               for(i = 0 ; i < accounts.size() ; i++){
+                   if(accounts[i]->getAccountNumber() == num){
+                     cout << "Your acccount balance is : " << accounts[i]->getbalance() << endl;
+                     break;
+                   }
+               }
+               if(i == accounts.size()) cout << "Enter the correct number . The number provided is not exist !!";
+               break;
+            }
+            case 5:
+               cout << "GoodBye/---" << endl;
+               flag = 0;
+               break;
+        }
+
+    }   
 }
